@@ -115,7 +115,7 @@ const mediaClass = () => {
           <div class="grid h-full w-full place-items-center">
             {hasMedia && (
               <VideoDialogBtn
-                client:visible
+                client:load
                 video_id={hero?.media?.video_id}
                 className={`w-full overflow-hidden rounded ${mediaClass()} ${
                   hasEmbed ? "group" : ""
@@ -123,39 +123,43 @@ const mediaClass = () => {
                   hero.style.layout === "column" ? "max-w-lg" : ""
                 } hero-funnel__media`}
               >
-                {hasPreviewVideo && (
-                  <VideoInline url={hero.media.video_preview} client:idle delay>
-                    <Picture
-                      src={
-                        hero?.media?.thumbnail
-                          ? hero.media.thumbnail
-                          : "/src/assets/system/video-placeholder.jpeg"
-                      }
-                      alt={hero.title}
-                      sizes="(min-width: 1450px) 580px, (min-width: 768px) calc(50vw - 4rem),  calc(100vw - 4rem)"
-                      aspect={hero.media?.aspect ? hero.media?.aspect : 1.777}
-                      layout="fullWidth"
-                      loading="eager"
-                    />
+                {(hasPreviewVideo || !hasPreviewVideo) && (
+                  <div class="relative w-full h-full"> 
+                    {hasPreviewVideo ? (
+                    <VideoInline url={hero.media.video_preview} client:idle delay>
+                      <Picture
+                        src={
+                          hero?.media?.thumbnail
+                            ? hero.media.thumbnail
+                            : "/src/assets/system/video-placeholder.jpeg"
+                        }
+                        alt={hero.title}
+                        sizes="(min-width: 1450px) 580px, (min-width: 768px) calc(50vw - 4rem),  calc(100vw - 4rem)"
+                        aspect={hero.media?.aspect ? hero.media?.aspect : 1.777}
+                        layout="fullWidth"
+                        loading="eager"
+                      />
+                    </VideoInline>
+                    ) : (
+                      <Picture
+                        src={hero.media.thumbnail}
+                        alt={hero.title}
+                        sizes="(min-width: 1450px) 580px, (min-width: 768px) calc(50vw - 4rem),  calc(100vw - 4rem)"
+                        aspect={hero.media?.aspect ? hero.media?.aspect : 1.777}
+                        layout="fullWidth"
+                        loading="eager"
+                      />
+                    )}
+                    
                     {hasEmbed && (
-                      <div class="absolute inset-0 z-50 grid place-items-center">
+                      <div class="absolute inset-0 z-50 grid place-items-center pointer-events-none">
                         <Icon
                           name="play"
                           class="h-20 w-20 text-secondary transition-transform duration-300 group-hover:scale-125"
                         />
                       </div>
                     )}
-                  </VideoInline>
-                )}
-                {!hasPreviewVideo && (
-                  <Picture
-                    src={hero.media.thumbnail}
-                    alt={hero.title}
-                    sizes="(min-width: 1450px) 580px, (min-width: 768px) calc(50vw - 4rem),  calc(100vw - 4rem)"
-                    aspect={hero.media?.aspect ? hero.media?.aspect : 1.777}
-                    layout="fullWidth"
-                    loading="eager"
-                  />
+                  </div>
                 )}
               </VideoDialogBtn>
             )}
@@ -190,7 +194,7 @@ const mediaClass = () => {
 {
   hasEmbed && (
     <VideoDialog
-      client:idle
+      client:load
       video_id={hero?.media?.video_id}
       embed={hero?.media?.embed}
     >

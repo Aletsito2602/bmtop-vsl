@@ -11,7 +11,7 @@
   </div>
 </template>
 <script setup>
-import Panzoom from "@panzoom/panzoom";
+import Panzoom from "@panzoom/panzoom/dist/panzoom.es.js";
 import { ref, onMounted } from "vue";
 const zoom = ref(null);
 const container = ref(null);

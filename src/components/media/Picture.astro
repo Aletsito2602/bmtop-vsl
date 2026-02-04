@@ -14,9 +14,10 @@ let {
   ],
   artDirectives = [],
   layout = "fill",
+  objectPosition,
 } = Astro.props;
 
-const allImages = import.meta.glob("/src/assets/*.{jpeg,jpg,png,gif}");
+const allImages = import.meta.glob("/src/assets/*.{jpeg,jpg,png,gif,webp}");
 const imgObj = (await allImages[src]()).default;
 if (aspect) height = Math.round(width / aspect);
 const image = await getImage({
@@ -112,6 +113,7 @@ const artdirection = await Promise.all(
     src={image.src}
     alt={alt}
     class={imgClass()}
+    style={objectPosition ? `object-position: ${objectPosition}` : undefined}
     {sizes}
     {width}
     {height}
