@@ -1,6 +1,6 @@
 <template>
   <div
-    class="loading absolute inset-0 z-20 grid cursor-default place-items-center text-primary backdrop-blur-sm backdrop-opacity-75"
+    class="loading absolute inset-0 z-20 grid cursor-default place-items-center text-accent backdrop-blur-sm backdrop-opacity-75"
     v-if="loading"
   >
     <svg

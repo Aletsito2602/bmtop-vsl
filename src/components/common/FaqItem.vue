@@ -137,9 +137,9 @@ function onLeave(el) {
 
     &:after {
       content: "";
-      background: currentcolor;
+      background: theme(colors.accent);
       height: 2px;
-      @apply absolute bottom-0 left-0 right-10 opacity-20;
+      @apply absolute bottom-0 left-0 right-10 opacity-30;
     }
   }
 }

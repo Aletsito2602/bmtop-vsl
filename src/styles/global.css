@@ -4,8 +4,8 @@
   :root {
     --font-var-settings-headings: "wght" 700, "opsz" 9;
     --color-primary: 0 91 172;
-    --color-secondary: 230 240 252;
-    --color-accent: 0 56 117;
+    --color-secondary: 235 242 250;
+    --color-accent: 243 115 40;
     --color-warning: 202 121 45;
     --color-danger: 180 25 14;
     --color-success: 77 137 101;
@@ -20,7 +20,7 @@
     --w-md: 55rem;
     --w-sm: 40rem;
 
-    --plyr-color-main: theme(colors.secondary);
+    --plyr-color-main: theme(colors.accent);
     --plyr-control-padding: 2rem;
     --plyr-control-spacing: 1rem;
     --plyr-control-radius: 2rem;
@@ -37,8 +37,8 @@
 
   [data-theme="dark"] {
     --color-primary: 0 91 172;
-    --color-secondary: 230 240 252;
-    --color-accent: 0 56 117;
+    --color-secondary: 235 242 250;
+    --color-accent: 243 115 40;
     --color-warning: 202 121 45;
     --color-danger: 180 25 14;
     --color-success: 77 137 101;
@@ -251,7 +251,7 @@ body {
 /* MARKDOWN HTML */
 .richtext {
   a:not([class]) {
-    @apply font-semibold;
+    @apply font-semibold text-accent;
     padding-bottom: 0.1em;
     background: linear-gradient(90deg, currentColor, currentColor) no-repeat
       right bottom / 0 var(--bg-h);
@@ -285,7 +285,7 @@ body {
     @apply text-3xl font-extrabold sm:text-4xl;
     text-wrap: balance;
     strong {
-      @apply block text-xs font-light uppercase tracking-widest;
+      @apply block text-xs font-light uppercase tracking-widest text-accent;
     }
   }
 
@@ -324,7 +324,7 @@ body {
     all: unset;
   }
   blockquote {
-    @apply mx-0 my-8 border-l-4 border-primary py-0 pl-8 pr-0 text-2xl font-semibold italic;
+    @apply mx-0 my-8 border-l-4 border-accent py-0 pl-8 pr-0 text-2xl font-semibold italic;
   }
   ul:not([class]) {
     @apply list-disc;
@@ -341,7 +341,7 @@ body {
       @apply py-2;
       text-wrap: balance;
       &::marker {
-        @apply text-primary;
+        @apply text-accent;
       }
     }
     ul,
@@ -401,7 +401,7 @@ body {
     left: 0;
   }
   &:before {
-    @apply bg-primary;
+    @apply bg-accent;
     height: 2px;
     bottom: 0;
     transform-origin: 100% 50%;
@@ -415,7 +415,7 @@ body {
     transform-origin: 100% 50%;
     transform: translate3d(0, 200%, 0);
     transition: transform 0.3s cubic-bezier(0.76, 0, 0.24, 1);
-    /*  @apply text-primary; */
+    @apply text-accent;
   }
   &:hover {
     &:before {
@@ -618,6 +618,6 @@ textarea:-webkit-autofill:focus,
 select:-webkit-autofill,
 select:-webkit-autofill:hover,
 select:-webkit-autofill:focus {
-  -webkit-text-fill-color: theme(colors.primary);
+  -webkit-text-fill-color: theme(colors.accent);
   transition: background-color 5000s ease-in-out 0s;
 }

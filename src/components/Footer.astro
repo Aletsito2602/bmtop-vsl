@@ -15,7 +15,7 @@ const showNewsletter = !!import.meta.env.NEWSLETTER_PROVIDER || "mailchimp";
 
 <footer class="surface-footer grid grid-cols-1 gap-8 py-8">
   <div class="container-xl flex flex-col items-center justify-center gap-4 text-center">
-    <a rel="noopener noreferrer" href="#" aria-label={t("back_to_home")} class="text-2xl font-bold">
+    <a rel="noopener noreferrer" href="#" aria-label={t("back_to_home")} class="text-2xl font-bold transition-colors duration-300 hover:text-accent">
       Barmitzvatop by Eli Levy
     </a>
 
@@ -34,7 +34,7 @@ const showNewsletter = !!import.meta.env.NEWSLETTER_PROVIDER || "mailchimp";
           {contact.data.social.map((link) => (
             <a
               href={link.href}
-              class="grid aspect-square w-8 place-items-center rounded-full bg-slate-100 text-dark transition-transform duration-500 hover:scale-110 dark:bg-slate-800 dark:text-white"
+              class="grid aspect-square w-8 place-items-center rounded-full bg-accent/20 text-accent transition-all duration-500 hover:scale-110 hover:bg-accent hover:text-white"
               target="_blank"
               aria-label={link.label}
             >

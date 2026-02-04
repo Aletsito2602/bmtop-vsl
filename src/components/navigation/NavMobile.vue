@@ -4,7 +4,7 @@
       :aria-label="show ? translations.close : translations.menu"
       @click="toggleMenu()"
       :class="`nav-mobile-btn relative ml-auto flex md:hidden ${
-        show ? 'text-primary' : ''
+        show ? 'text-accent' : ''
       }`"
     >
       <svg
@@ -58,8 +58,8 @@
             @click="toggleMenu()"
             :key="link.href"
             :style="`--animation-delay: ${(index + 1) * 100}ms`"
-            :class="`title-md inner block w-full py-3 font-light transition-all duration-300 hover:text-primary ${
-              isActive(link.href) ? 'active text-primary' : ''
+            :class="`title-md inner block w-full py-3 font-light transition-all duration-300 hover:text-accent ${
+              isActive(link.href) ? 'active text-accent' : ''
             }`"
           >
             {{ link.label }}
