@@ -327,7 +327,7 @@ body {
     @apply mx-0 my-8 border-l-4 border-accent py-0 pl-8 pr-0 text-2xl font-semibold italic;
   }
   ul:not([class]) {
-    @apply list-disc;
+    @apply list-none;
   }
   ol:not([class]) {
     @apply list-decimal;
@@ -335,10 +335,10 @@ body {
 
   ul:not([class]),
   ol:not([class]) {
-    @apply my-8 ml-6 list-outside text-lg leading-tight;
+    @apply my-8 ml-0 list-outside text-lg leading-tight;
 
     li {
-      @apply py-2;
+      @apply relative py-3 pl-9;
       text-wrap: balance;
       &::marker {
         @apply text-accent;
@@ -347,6 +347,23 @@ body {
     ul,
     ol {
       @apply my-1 ml-4;
+    }
+  }
+  ul:not([class]) > li::before {
+    content: "";
+    @apply absolute left-0 top-3 h-6 w-6 rounded-full bg-accent;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z'/%3E%3C/svg%3E");
+    background-size: 16px;
+    background-repeat: no-repeat;
+    background-position: center;
+  }
+  ol:not([class]) {
+    @apply ml-6;
+    li {
+      @apply pl-0;
+      &::before {
+        display: none;
+      }
     }
   }
 }
@@ -374,6 +391,9 @@ body {
 
   &-icon {
     @apply px-2;
+  }
+  &-lg {
+    @apply px-6 py-3 text-lg;
   }
   &-sm {
     @apply text-xs;

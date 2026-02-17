@@ -250,6 +250,9 @@ const submit = () => {
       .then((data) => { 
         if (data.status === "ok") {
           toast.success(t("contact_thanks"));
+          if (typeof fbq === "function") {
+            fbq("track", "Contact");
+          }
           form.email = "";
           form.name = "";
           form.phone = "";

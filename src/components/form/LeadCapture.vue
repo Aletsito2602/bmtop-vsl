@@ -10,75 +10,125 @@
         class="relative mx-4 w-full max-w-md cursor-default"
       >
         <div class="surface-base rounded-lg p-8 shadow-xl md:p-10">
-          <h3 class="mb-2 text-xl font-bold">
-            Déjanos tus datos y te contactamos
-          </h3>
-          <p class="mb-6 text-sm opacity-70">
-            Recibe información personalizada sobre la preparación del Barmitzva
-            de tu hijo
-          </p>
-
-          <form @submit.prevent="submit" class="grid gap-5">
-            <div class="input-group">
-              <input
-                type="text"
-                name="name"
-                placeholder=" "
-                class="peer"
-                v-model="form.name"
-              />
-              <label
-                class="peer-placeholder-shown:translate-y-0 peer-placeholder-shown:scale-100 peer-focus:left-0 peer-focus:-translate-y-6 peer-focus:scale-75 peer-focus:text-primary"
-              >
-                Nombre *
-              </label>
+          <!-- Formulario -->
+          <template v-if="!showCoupon">
+            <div class="mb-4 rounded-md bg-accent/10 px-4 py-3 text-center">
+              <p class="text-sm font-semibold text-accent">
+                Obtene un cupón de $10 de descuento
+              </p>
+              <p class="text-xs opacity-70">
+                para la compra del curso de Barmitzva
+              </p>
             </div>
 
-            <div class="input-group">
-              <input
-                type="email"
-                name="email"
-                placeholder=" "
-                class="peer"
-                v-model="form.email"
-              />
-              <label
-                class="peer-placeholder-shown:translate-y-0 peer-placeholder-shown:scale-100 peer-focus:left-0 peer-focus:-translate-y-6 peer-focus:scale-75 peer-focus:text-primary"
-              >
-                Correo electrónico *
-              </label>
-            </div>
+            <h3 class="mb-2 text-xl font-bold">
+              Déjanos tus datos y recibí tu cupón
+            </h3>
+            <p class="mb-6 text-sm opacity-70">
+              Completa el formulario y te enviamos tu código de descuento al instante
+            </p>
 
-            <div class="input-group">
-              <input
-                type="text"
-                name="country"
-                placeholder=" "
-                class="peer"
-                v-model="form.country"
-              />
-              <label
-                class="peer-placeholder-shown:translate-y-0 peer-placeholder-shown:scale-100 peer-focus:left-0 peer-focus:-translate-y-6 peer-focus:scale-75 peer-focus:text-primary"
+            <form @submit.prevent="submit" class="grid gap-5">
+              <div class="input-group">
+                <input
+                  type="text"
+                  name="name"
+                  placeholder=" "
+                  class="peer"
+                  v-model="form.name"
+                />
+                <label
+                  class="peer-placeholder-shown:translate-y-0 peer-placeholder-shown:scale-100 peer-focus:left-0 peer-focus:-translate-y-6 peer-focus:scale-75 peer-focus:text-primary"
+                >
+                  Nombre *
+                </label>
+              </div>
+
+              <div class="input-group">
+                <input
+                  type="email"
+                  name="email"
+                  placeholder=" "
+                  class="peer"
+                  v-model="form.email"
+                />
+                <label
+                  class="peer-placeholder-shown:translate-y-0 peer-placeholder-shown:scale-100 peer-focus:left-0 peer-focus:-translate-y-6 peer-focus:scale-75 peer-focus:text-primary"
+                >
+                  Correo electrónico *
+                </label>
+              </div>
+
+              <div class="input-group">
+                <input
+                  type="text"
+                  name="country"
+                  placeholder=" "
+                  class="peer"
+                  v-model="form.country"
+                />
+                <label
+                  class="peer-placeholder-shown:translate-y-0 peer-placeholder-shown:scale-100 peer-focus:left-0 peer-focus:-translate-y-6 peer-focus:scale-75 peer-focus:text-primary"
+                >
+                  País *
+                </label>
+              </div>
+
+              <button
+                class="btn surface-accent mt-2 w-full"
+                type="submit"
+                :disabled="!canSubmit"
               >
-                País *
-              </label>
-            </div>
+                Quiero mi cupón de descuento
+              </button>
+            </form>
 
             <button
-              class="btn surface-accent mt-2 w-full"
-              type="submit"
-              :disabled="!canSubmit"
+              class="mt-4 block w-full text-center text-xs opacity-40 transition-opacity hover:opacity-70"
+              @click="closePopup"
             >
-              Enviar
+              No gracias, quiero seguir viendo
             </button>
-          </form>
+          </template>
 
-          <button
-            class="mt-4 block w-full text-center text-xs opacity-40 transition-opacity hover:opacity-70"
-            @click="closePopup"
-          >
-            No gracias, quiero seguir viendo
-          </button>
+          <!-- Cupón revelado -->
+          <template v-else>
+            <div class="text-center">
+              <p class="mb-2 text-sm font-semibold text-accent uppercase tracking-wide">
+                Tu cupón de descuento
+              </p>
+              <h3 class="mb-4 text-2xl font-bold">
+                $10 OFF en tu curso de Barmitzva
+              </h3>
+              <div
+                class="coupon-box mx-auto mb-4 cursor-pointer rounded-lg border-2 border-dashed border-accent bg-accent/10 px-6 py-4"
+                @click="copyCoupon"
+              >
+                <p class="text-3xl font-extrabold tracking-widest text-accent">
+                  BMTOP10
+                </p>
+                <p class="mt-1 text-xs opacity-60">
+                  {{ copied ? 'Copiado!' : 'Toca para copiar' }}
+                </p>
+              </div>
+              <p class="mb-6 text-sm opacity-70">
+                Usá este código al momento de comprar tu curso en BarmitzvaTop
+              </p>
+              <a
+                href="https://barmitzvatop.com"
+                target="_blank"
+                class="btn surface-accent w-full inline-flex justify-center"
+              >
+                Ir a BarmitzvaTop y usar mi cupón
+              </a>
+              <button
+                class="mt-4 block w-full text-center text-xs opacity-40 transition-opacity hover:opacity-70"
+                @click="closePopup"
+              >
+                Cerrar
+              </button>
+            </div>
+          </template>
         </div>
 
         <Loading :loading="loading" />
@@ -97,6 +147,8 @@ import { toast } from "vue3-toastify";
 const STORAGE_KEY = "lead_popup_shown";
 
 const showPopup = ref(false);
+const showCoupon = ref(false);
+const copied = ref(false);
 const loading = ref(false);
 const triggered = ref(false);
 
@@ -134,6 +186,12 @@ const onScroll = () => {
 };
 
 onMounted(() => {
+  const params = new URLSearchParams(window.location.search);
+  if (params.has("popup")) {
+    localStorage.removeItem(STORAGE_KEY);
+    showPopup.value = true;
+    return;
+  }
   if (localStorage.getItem(STORAGE_KEY)) return;
   window.addEventListener("scroll", onScroll, { passive: true });
 });
@@ -141,6 +199,16 @@ onMounted(() => {
 onUnmounted(() => {
   window.removeEventListener("scroll", onScroll);
 });
+
+const copyCoupon = async () => {
+  try {
+    await navigator.clipboard.writeText("BMTOP10");
+    copied.value = true;
+    setTimeout(() => (copied.value = false), 2000);
+  } catch {
+    copied.value = false;
+  }
+};
 
 const submit = async () => {
   loading.value = true;
@@ -159,8 +227,10 @@ const submit = async () => {
     const data = await res.json();
 
     if (data.status === "ok") {
-      toast.success("¡Gracias! Te contactaremos pronto.");
-      closePopup();
+      if (typeof fbq === "function") {
+        fbq("track", "Lead");
+      }
+      showCoupon.value = true;
     } else {
       toast.error("Hubo un error, intenta de nuevo.");
     }
