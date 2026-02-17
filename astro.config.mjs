@@ -1,7 +1,7 @@
 import { defineConfig } from "astro/config";
 import mdx from "@astrojs/mdx";
 import m2dx from "astro-m2dx";
-import sitemap from "@astrojs/sitemap";
+// import sitemap from "@astrojs/sitemap";
 import tailwind from "@astrojs/tailwind";
 import rehypeExternalLinks from "rehype-external-links";
 import fauxRemarkEmbedder from "@remark-embedder/core";
@@ -31,7 +31,7 @@ export default defineConfig({
   integrations: [
     icon(),
     mdx({}),
-    sitemap(),
+    // sitemap(),
     tailwind(),
     vue({
       appEntrypoint: "/src/pages/_app",
