@@ -100,18 +100,12 @@
                 Usá este código al momento de comprar tu curso en BarmitzvaTop
               </p>
               <a
-                href="https://barmitzvatop.com"
+                href="https://www.barmitzvatop.com/checkout"
                 target="_blank"
                 class="btn surface-accent w-full inline-flex justify-center"
               >
-                Ir a BarmitzvaTop y usar mi cupón
+                Usar mi cupón ahora
               </a>
-              <button
-                class="mt-4 block w-full text-center text-xs opacity-40 transition-opacity hover:opacity-70"
-                @click="closePopup"
-              >
-                Cerrar
-              </button>
             </div>
           </template>
         </div>
