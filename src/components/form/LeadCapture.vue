@@ -14,7 +14,7 @@
           <template v-if="!showCoupon">
             <div class="mb-4 rounded-md bg-accent/10 px-4 py-3 text-center">
               <p class="text-sm font-semibold text-accent">
-                Obtene un cupón de $10 de descuento
+                Obtene un cupón de 10% de descuento
               </p>
               <p class="text-xs opacity-70">
                 para la compra del curso de Barmitzva
@@ -59,21 +59,6 @@
                 </label>
               </div>
 
-              <div class="input-group">
-                <input
-                  type="text"
-                  name="country"
-                  placeholder=" "
-                  class="peer"
-                  v-model="form.country"
-                />
-                <label
-                  class="peer-placeholder-shown:translate-y-0 peer-placeholder-shown:scale-100 peer-focus:left-0 peer-focus:-translate-y-6 peer-focus:scale-75 peer-focus:text-primary"
-                >
-                  País *
-                </label>
-              </div>
-
               <button
                 class="btn surface-accent mt-2 w-full"
                 type="submit"
@@ -98,7 +83,7 @@
                 Tu cupón de descuento
               </p>
               <h3 class="mb-4 text-2xl font-bold">
-                $10 OFF en tu curso de Barmitzva
+                10% OFF en tu curso de Barmitzva
               </h3>
               <div
                 class="coupon-box mx-auto mb-4 cursor-pointer rounded-lg border-2 border-dashed border-accent bg-accent/10 px-6 py-4"
@@ -152,12 +137,11 @@ const copied = ref(false);
 const loading = ref(false);
 const triggered = ref(false);
 
-const form = reactive({ name: "", email: "", country: "" });
+const form = reactive({ name: "", email: "" });
 
 const rules = {
   email: [{ type: "email", required: true }],
   name: [{ type: "string", required: true }],
-  country: [{ type: "string", required: true }],
 };
 
 const { pass, isFinished } = useAsyncValidator(form, rules);
@@ -219,25 +203,18 @@ const submit = async () => {
       body: JSON.stringify({
         name: form.name,
         email: form.email,
-        country: form.country,
       }),
       headers: { "Content-Type": "application/json" },
     });
 
-    const data = await res.json();
-
-    if (data.status === "ok") {
-      if (typeof fbq === "function") {
-        fbq("track", "Lead");
-      }
-      showCoupon.value = true;
-    } else {
-      toast.error("Hubo un error, intenta de nuevo.");
-    }
+    await res.json().catch(() => {});
   } catch (e) {
     console.error("Lead submit error:", e);
-    toast.error("Hubo un error, intenta de nuevo.");
   } finally {
+    if (typeof fbq === "function") {
+      fbq("track", "Lead");
+    }
+    showCoupon.value = true;
     loading.value = false;
   }
 };
