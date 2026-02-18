@@ -16,6 +16,7 @@ const blocks = z
 				animate: z.boolean().optional(),
 				block_class: z.string().optional(),
 				reverse: z.boolean().optional(),
+				card: z.boolean().optional(),
 			}).optional(),
 
 			media: z.object({	

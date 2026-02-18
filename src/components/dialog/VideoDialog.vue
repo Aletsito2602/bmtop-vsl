@@ -34,8 +34,6 @@ import "plyr/dist/plyr.css";
 import { useStore } from "@nanostores/vue";
 import { showVideo } from "@src/store";
 
-import { disableBodyScroll, enableBodyScroll } from "body-scroll-lock";
-
 const $show = useStore(showVideo);
 
 const props = defineProps({
@@ -62,43 +60,49 @@ const pauseVideo = () => {
     show: false,
   });
   if (videoPlayer.value) videoPlayer.value.pause();
+  document.body.style.overflow = "";
 };
 
 const playVideo = async () => {
-  /* allowCookie.value = checkCookie(); */
-  if (!Plyr) Plyr = (await import("plyr")).default;
-  if (!videoPlayer.value) {
-    loading.value = true;
-    videoPlayer.value = new Plyr(container.value, {
-      playsinline: 0,
-      settings: ["loop"],
-      iconUrl: "/icons/plyr.svg",
-      controls: [
-        "play",
-        "progress",
-        "current-time",
-        "mute",
-        "volume",
-        "airplay",
-        "fullscreen",
-      ],
-      youtube: {
-        origin: window.location.host,
-        iv_load_policy: 3,
-        modestbranding: 1,
-        showinfo: 0,
-        rel: 0,
-        enablejsapi: 1,
-        noCookie: true,
-      },
-    });
+  try {
+    if (!Plyr) Plyr = (await import("plyr")).default;
+    if (!videoPlayer.value) {
+      loading.value = true;
+      videoPlayer.value = new Plyr(container.value, {
+        playsinline: 1,
+        settings: ["loop"],
+        iconUrl: "/icons/plyr.svg",
+        controls: [
+          "play",
+          "progress",
+          "current-time",
+          "mute",
+          "volume",
+          "airplay",
+          "fullscreen",
+        ],
+        youtube: {
+          origin: window.location.host,
+          iv_load_policy: 3,
+          modestbranding: 1,
+          showinfo: 0,
+          rel: 0,
+          enablejsapi: 1,
+          playsinline: 1,
+          noCookie: true,
+        },
+      });
 
-    videoPlayer.value.on("ready", function (event) {
+      videoPlayer.value.on("ready", function (event) {
+        videoPlayer.value.play();
+        loading.value = false;
+      });
+    } else {
       videoPlayer.value.play();
-      loading.value = false;
-    });
-  } else {
-    videoPlayer.value.play();
+    }
+  } catch (e) {
+    console.error("Error loading video player:", e);
+    loading.value = false;
   }
 };
 
@@ -108,10 +112,10 @@ watch(
   (val) => {
     if (val.show && val.id === props.video_id) {
       playVideo();
-      disableBodyScroll(document.body);
+      document.body.style.overflow = "hidden";
     }
     if (!val.show && val.id === props.video_id) {
-      enableBodyScroll(document.body);
+      document.body.style.overflow = "";
     }
   },
   { immediate: true },
@@ -120,6 +124,6 @@ watch(
 
 <style>
 .z-1000 {
-  z-index: 100;
+  z-index: 1000;
 }
 </style>
