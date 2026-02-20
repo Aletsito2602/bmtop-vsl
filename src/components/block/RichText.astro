@@ -3,7 +3,7 @@ import { marked } from "marked";
 import Button from "@components/navigation/Button.astro";
 const { content, style, buttons } = Astro.props;
 const isCard = style?.card;
-const cardClass = "rounded-2xl border border-white/15 bg-white/5 px-8 py-10 backdrop-blur-sm md:px-12 md:py-14";
+const cardClass = "rounded-2xl border border-dark/10 bg-dark/5 dark:border-white/15 dark:bg-white/5 px-8 py-10 backdrop-blur-sm md:px-12 md:py-14";
 const cardSections = isCard && content?.includes("\n---\n") ? content.split("\n---\n") : null;
 ---
 
