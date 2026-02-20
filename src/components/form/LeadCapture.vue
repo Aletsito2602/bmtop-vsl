@@ -14,7 +14,7 @@
           <template v-if="!showCoupon">
             <div class="mb-4 rounded-md bg-accent/10 px-4 py-3 text-center">
               <p class="text-sm font-semibold text-accent">
-                Obtene un cupón de 10% de descuento
+                Obtén un cupón de 10% de descuento
               </p>
               <p class="text-xs opacity-70">
                 para la compra del curso de Barmitzva
@@ -22,10 +22,10 @@
             </div>
 
             <h3 class="mb-2 text-xl font-bold">
-              Déjanos tus datos y recibí tu cupón
+              Déjanos tus datos y obtén tu cupón
             </h3>
             <p class="mb-6 text-sm opacity-70">
-              Completa el formulario y te enviamos tu código de descuento al instante
+              Completa el formulario y recibe tu código de descuento al instante
             </p>
 
             <form @submit.prevent="submit" class="grid gap-5">
@@ -97,7 +97,7 @@
                 </p>
               </div>
               <p class="mb-6 text-sm opacity-70">
-                Usá este código al momento de comprar tu curso en BarmitzvaTop
+                Usa este código al momento de comprar tu curso en BarmitzvaTop
               </p>
               <a
                 href="https://www.barmitzvatop.com/checkout"
