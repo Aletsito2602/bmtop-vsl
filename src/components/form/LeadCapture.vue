@@ -156,7 +156,7 @@ const onScroll = () => {
   const docHeight = document.documentElement.scrollHeight - window.innerHeight;
   const scrollPercent = (scrollTop / docHeight) * 100;
 
-  if (scrollPercent >= 60) {
+  if (scrollPercent >= 40) {
     triggered.value = true;
     showPopup.value = true;
     window.removeEventListener("scroll", onScroll);
